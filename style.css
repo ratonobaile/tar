@@ -1,0 +1,166 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#02030d;
+    font-family:Georgia, serif;
+}
+
+/* ESTRELAS */
+
+.stars{
+    position:fixed;
+    inset:0;
+    background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 2px, transparent 2px);
+    background-size:
+    100px 100px,
+    150px 150px,
+    250px 250px;
+    opacity:.5;
+}
+
+/* AURORAS */
+
+.aurora{
+    position:fixed;
+    width:120%;
+    height:350px;
+    filter:blur(60px);
+    opacity:.45;
+}
+
+.aurora1{
+    top:5%;
+    background:
+    linear-gradient(
+    90deg,
+    #00ffcc,
+    #00ff88,
+    #00aaff,
+    transparent);
+    animation:auroraMove1 12s infinite alternate;
+}
+
+.aurora2{
+    bottom:5%;
+    background:
+    linear-gradient(
+    90deg,
+    #66ffcc,
+    #00ffaa,
+    #00ffff,
+    transparent);
+    animation:auroraMove2 14s infinite alternate;
+}
+
+@keyframes auroraMove1{
+    from{
+        transform:translateX(-10%) rotate(-4deg);
+    }
+    to{
+        transform:translateX(10%) rotate(4deg);
+    }
+}
+
+@keyframes auroraMove2{
+    from{
+        transform:translateX(15%) rotate(5deg);
+    }
+    to{
+        transform:translateX(-15%) rotate(-5deg);
+    }
+}
+
+/* CARTA */
+
+.container{
+    perspective:2000px;
+    z-index:10;
+}
+
+.card{
+    width:420px;
+    height:720px;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:1.5s;
+    cursor:pointer;
+}
+
+.card.flipped{
+    transform:rotateY(180deg);
+}
+
+.face{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:
+    0 0 40px rgba(255,255,255,.2);
+}
+
+.face img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.back{
+    background:black;
+}
+
+.front{
+    background:#fff;
+    transform:rotateY(180deg);
+}
+
+.front-content{
+    display:flex;
+    height:100%;
+}
+
+.front-content img{
+    width:50%;
+    object-fit:cover;
+}
+
+.message{
+    width:50%;
+    padding:25px;
+    overflow:auto;
+    color:#333;
+}
+
+.message h1{
+    color:#c5972f;
+    margin-bottom:15px;
+}
+
+.message p{
+    margin-bottom:15px;
+    line-height:1.6;
+}
+
+.click-text{
+    position:absolute;
+    bottom:25px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-size:20px;
+    text-shadow:0 0 20px white;
+}
